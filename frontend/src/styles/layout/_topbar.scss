@@ -45,6 +45,23 @@
     flex-wrap: wrap;
 }
 
+.pause_button {
+    @include bare_button;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    color: var(--muted);
+    cursor: pointer;
+
+    svg {
+        fill: currentColor;
+    }
+
+    &:hover {
+        color: var(--text);
+    }
+}
+
 .live {
     display: flex;
     align-items: center;
@@ -64,4 +81,13 @@
     &.down {
         color: var(--error);
     }
+
+    &.paused {
+        color: var(--muted);
+
+        &::before {
+            border-radius: 1px; // a square: "stopped"
+        }
+    }
+
 }

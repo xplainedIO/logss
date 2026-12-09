@@ -32,8 +32,10 @@ final class TraceViews {
     ) {}
 
     /** A page of requests, newest first. Pass nextBefore as ?before= to get the next page. */
+    // nextBefore is a nanosecond timestamp sent as a string: as a JSON number, JavaScript would round it
+    // (it is above 2^53), and the next page would repeat or skip the request at the boundary.
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    record TracePage(List<TraceSummary> traces, Long nextBefore) {}
+    record TracePage(List<TraceSummary> traces, String nextBefore) {}
 
     /** One span with the spans it called. */
     @JsonInclude(JsonInclude.Include.NON_NULL)

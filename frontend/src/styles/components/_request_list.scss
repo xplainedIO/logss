@@ -46,3 +46,20 @@
         margin-left: auto;
     }
 }
+
+.list_end {
+    min-height: 1px; // stays observable when empty
+    padding: 12px 14px;
+    text-align: center;
+
+    &:empty {
+        padding: 0;
+    }
+}
+
+.link_button {
+    @include bare_button;
+    color: var(--accent);
+    text-decoration: underline;
+}
+

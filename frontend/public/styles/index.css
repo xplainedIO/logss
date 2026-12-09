@@ -144,6 +144,25 @@ pre {
   flex-wrap: wrap;
 }
 
+.pause_button {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.pause_button svg {
+  fill: currentColor;
+}
+.pause_button:hover {
+  color: var(--text);
+}
+
 .live {
   display: flex;
   align-items: center;
@@ -161,6 +180,12 @@ pre {
 }
 .live.down {
   color: var(--error);
+}
+.live.paused {
+  color: var(--muted);
+}
+.live.paused::before {
+  border-radius: 1px;
 }
 
 .split {
@@ -346,6 +371,25 @@ pre {
 }
 .request_meta .when {
   margin-left: auto;
+}
+
+.list_end {
+  min-height: 1px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.list_end:empty {
+  padding: 0;
+}
+
+.link_button {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .stats {

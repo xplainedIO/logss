@@ -41,25 +41,30 @@ public class TraceApiController {
                           @RequestParam(defaultValue = "false") boolean nPlusOne) {
 
         int size = Math.clamp(limit, 1, MAX_LIMIT);
+
         List<TraceSummary> traces = queries.list(size, before, blankToNull(service), blankToNull(method),
                 blankToNull(route), http, errors, nPlusOne);
 
-        // A full page means there may be more; the next page starts below the oldest one here.
-        Long nextBefore = traces.size() == size ? traces.getLast().startNs() : null;
+        String nextBefore = traces.size() == size ? String.valueOf(traces.getLast().startNs()) : null;
+
         return new TracePage(traces, nextBefore);
     }
 
     @GetMapping("/traces/{traceId}")
     public ResponseEntity<?> get(@PathVariable String traceId) {
+
         String id = traceId.toLowerCase();
+
         if (id.length() < MIN_PREFIX || !id.matches("[0-9a-f]+")) {
             return error(HttpStatus.BAD_REQUEST, "A trace id is hex, and a prefix needs at least " + MIN_PREFIX + " characters");
         }
 
         List<String> matches = queries.resolveId(id);
+
         if (matches.isEmpty()) {
             return error(HttpStatus.NOT_FOUND, "No stored trace matches " + id);
         }
+
         if (matches.size() > 1) {
             return error(HttpStatus.CONFLICT, "More than one trace starts with " + id + "; use more characters");
         }

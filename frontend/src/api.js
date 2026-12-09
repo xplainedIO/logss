@@ -13,9 +13,13 @@ async function get_json(path) {
     return response.json();
 }
 
-/** filters: { method, route, http, errors, n_plus_one } — all optional. */
-export function list_traces(filters, limit = 100) {
+/**
+ * filters: { method, route, http, errors, n_plus_one } — all optional. `before` (a startNs) returns the
+ * page older than that request. Returns { traces, nextBefore }; nextBefore is null on the last page.
+ */
+export function list_traces(filters, limit = 100, before = null) {
     const params = new URLSearchParams({ limit: String(limit) });
+    if (before != null) params.set("before", String(before));
     if (filters.method) params.set("method", filters.method);
     if (filters.route) params.set("route", filters.route);
     if (filters.http) params.set("http", "true");

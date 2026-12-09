@@ -1,6 +1,14 @@
+import { useEffect, useRef } from "react";
 import { class_names, format_ms, status_class, time_ago } from "../format.js";
 
-export function RequestList({ traces, selected_id, on_select }) {
+export function RequestList({
+    traces,
+    selected_id,
+    on_select,
+    live,
+    has_older,
+    older,
+}) {
     if (traces.length === 0) {
         return (
             <div className="empty">
@@ -14,6 +22,8 @@ export function RequestList({ traces, selected_id, on_select }) {
     }
 
     const now = Date.now();
+
+
     return (
         <ul className="request_list" role="listbox" aria-label="Requests">
             {traces.map((trace) => {
@@ -81,6 +91,58 @@ export function RequestList({ traces, selected_id, on_select }) {
                     </li>
                 );
             })}
+            <ListEnd live={live} has_older={has_older} older={older} />
         </ul>
+    );
+}
+
+/**
+ * The last row of the list. While paused it loads the next older page as soon as it scrolls into view
+ * (infinite scroll); while live it only says that pausing lets you go further back.
+ */
+function ListEnd({ live, has_older, older }) {
+    const sentinel = useRef(null);
+    const load_more = useRef(older.load_more);
+    load_more.current = older.load_more;
+
+    const can_load = !live && older.has_more && !older.loading && !older.error;
+
+    useEffect(() => {
+        const element = sentinel.current;
+        if (!element || !can_load) return;
+        // The list scrolls inside its pane, not the window. Start loading 300px before the end is reached.
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) load_more.current();
+            },
+            { root: element.closest(".list_pane"), rootMargin: "300px" },
+        );
+        observer.observe(element);
+        return () => observer.disconnect();
+        // A new observer after each page: if the end is still in view, it fires again and loads the next one.
+    }, [can_load, older.traces.length]);
+
+    let text = null;
+    if (live) {
+        if (has_older) text = "Pause to scroll back to older requests";
+    } else if (older.error) {
+        text = (
+            <>
+                Could not load older requests: {older.error}.{" "}
+                <button className="link_button" onClick={older.load_more}>
+                    Try again
+                </button>
+            </>
+        );
+    } else if (older.loading) {
+        text = "Loading older requests…";
+    } else if (!older.has_more) {
+        text = "No older requests";
+    }
+
+    return (
+        <li ref={sentinel} className="list_end muted small" aria-live="polite">
+            {text}
+        </li>
     );
 }

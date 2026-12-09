@@ -1,12 +1,17 @@
 import { get_trace } from "../api.js";
-import { use_polling } from "../hooks.js";
+import { POLL_MS, use_polling } from "../hooks.js";
 import { class_names, format_ms, status_class, time_ago } from "../format.js";
 import { SpanTree } from "./span_tree.js";
 import { NPlusOneList } from "./n_plus_one_list.js";
 import { HttpExchange } from "./http_exchange.js";
 
-export function TraceView({ trace_id }) {
-    const detail = use_polling(() => get_trace(trace_id), trace_id, 2000);
+export function TraceView({ trace_id, paused }) {
+    const detail = use_polling(
+        () => get_trace(trace_id),
+        trace_id,
+        POLL_MS,
+        paused,
+    );
     const trace = detail.data?.trace;
 
     if (detail.error && !trace)

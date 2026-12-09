@@ -1,9 +1,9 @@
 import { list_routes } from "../api.js";
-import { use_polling } from "../hooks.js";
+import { POLL_MS, use_polling } from "../hooks.js";
 import { class_names, format_ms, time_ago } from "../format.js";
 
 export function RoutesView({ on_open_route }) {
-    const routes = use_polling(list_routes, "routes", 5000);
+    const routes = use_polling(list_routes, "routes", POLL_MS);
 
     if (routes.error && !routes.data)
         return <div className="empty error_text">{routes.error}</div>;
