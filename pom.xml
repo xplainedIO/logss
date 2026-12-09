@@ -13,7 +13,7 @@
 	<version>0.1.0-SNAPSHOT</version>
 	<name>logss</name>
 	<description>Local debugging for backend apps: receives OpenTelemetry traces and shows N+1 queries, slow SQL and failures per request</description>
-	<url>https://github.com/nirmal2003/logss</url>
+	<url>https://github.com/xplainedIO/logss</url>
 	<licenses>
 		<license>
 			<name>MIT License</name>
@@ -21,9 +21,9 @@
 		</license>
 	</licenses>
 	<scm>
-		<connection>scm:git:https://github.com/nirmal2003/logss.git</connection>
-		<developerConnection>scm:git:git@github.com:nirmal2003/logss.git</developerConnection>
-		<url>https://github.com/nirmal2003/logss</url>
+		<connection>scm:git:https://github.com/xplainedIO/logss.git</connection>
+		<developerConnection>scm:git:git@github.com:xplainedIO/logss.git</developerConnection>
+		<url>https://github.com/xplainedIO/logss</url>
 	</scm>
 	<properties>
 		<java.version>21</java.version>
