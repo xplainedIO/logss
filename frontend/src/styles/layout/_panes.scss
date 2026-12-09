@@ -1,0 +1,38 @@
+@use "../abstracts" as *;
+
+.split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(300px, 400px) 1fr;
+    min-height: 0;
+
+    @include mobile {
+        grid-template-columns: 1fr;
+        grid-template-rows: 40% 60%;
+    }
+}
+
+.single {
+    flex: 1;
+    overflow: auto;
+    padding: $gutter;
+}
+
+.pane {
+    overflow: auto;
+    min-height: 0;
+}
+
+.list_pane {
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+
+    @include mobile {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}
+
+.detail_pane {
+    padding: $gutter 20px;
+}

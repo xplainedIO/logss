@@ -1,0 +1,18 @@
+// One request: title, stats and meta line above the call tree (trace_view.js).
+
+.trace_title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 18px;
+    word-break: break-all;
+}
+
+.trace_meta {
+    margin: 0;
+
+    code {
+        word-break: break-all;
+    }
+}

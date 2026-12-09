@@ -1,0 +1,81 @@
+// Request and response bodies (http_exchange.js): side by side above the call tree, stacked in span details.
+@use "../abstracts" as *;
+
+.http_exchange {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: $gutter;
+
+    @include mobile {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.body_block {
+    @include card;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 10px 12px;
+
+    &.is_error .body_title {
+        color: var(--error);
+    }
+
+    .details & {
+        margin-bottom: 8px;
+    }
+}
+
+.body_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.body_title {
+    font-weight: 600;
+}
+
+.body_type {
+    @include mono($font_size_tiny);
+    padding: 1px 5px;
+    border-radius: $radius_small;
+    background: var(--surface_2);
+    color: var(--muted);
+}
+
+.body_size {
+    font-size: $font_size_tiny;
+}
+
+.body_toggle {
+    @include bare_button;
+    margin-left: auto;
+    font-size: $font_size_tiny;
+    color: var(--accent);
+}
+
+.body_text {
+    @include mono(12px);
+    max-height: 320px;
+    margin: 0;
+    padding: 8px 10px;
+    overflow: auto;
+    border-radius: $radius;
+    background: var(--surface_2);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.body_empty,
+.body_note {
+    margin: 0;
+}
+
+.body_note {
+    margin-top: 6px;
+}

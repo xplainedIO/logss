@@ -1,0 +1,31 @@
+// The one entry point. Compile with `npm run styles` (or `npm run styles:watch`) into public/styles/index.css.
+//
+//   abstracts/   variables and mixins only; outputs no CSS
+//   base/        theme colors, reset, typography, small utility classes
+//   layout/      the page frame: app shell, top bar, panes
+//   components/  reusable pieces: badges, fields, request list, call tree, ...
+//   views/       styles that belong to one page
+//
+// Class names are snake_case, e.g. .tree_row, .cat_db.
+
+@use "base/theme";
+@use "base/reset";
+@use "base/typography";
+@use "base/utilities";
+
+@use "layout/app";
+@use "layout/topbar";
+@use "layout/panes";
+
+@use "components/badges";
+@use "components/fields";
+@use "components/empty";
+@use "components/request_list";
+@use "components/stats";
+@use "components/span_tree";
+@use "components/details";
+@use "components/n_plus_one";
+@use "components/http_exchange";
+
+@use "views/trace";
+@use "views/routes";

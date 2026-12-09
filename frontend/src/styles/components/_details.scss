@@ -1,0 +1,38 @@
+// The panel under a span when it is clicked: full SQL and the span's fields.
+@use "../abstracts" as *;
+
+.details {
+    padding: 8px 12px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sql {
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    border-radius: $radius;
+    background: var(--surface_2);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.detail_list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 3px 14px;
+    margin: 0;
+    font-size: $font_size_small;
+
+    dt {
+        color: var(--muted);
+    }
+
+    dd {
+        margin: 0;
+        font-family: $font_mono;
+        word-break: break-all;
+    }
+}
+
+.detail_item {
+    display: contents;
+}

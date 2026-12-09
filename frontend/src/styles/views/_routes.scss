@@ -1,0 +1,46 @@
+// The Routes page (routes_view.js).
+@use "../abstracts" as *;
+
+.table_wrap {
+    @include card;
+    overflow-x: auto;
+}
+
+.routes_table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+
+        &.num {
+            text-align: right;
+        }
+    }
+
+    th {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+        background: var(--surface_2);
+    }
+
+    tbody tr {
+        cursor: pointer;
+
+        &:hover {
+            background: var(--surface_2);
+        }
+
+        &:last-child td {
+            border-bottom: 0;
+        }
+    }
+}
+
+.route_name {
+    font-weight: 500;
+}

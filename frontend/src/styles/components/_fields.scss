@@ -1,0 +1,26 @@
+@use "../abstracts" as *;
+
+.field {
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: $radius;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+.route_field {
+    width: 220px;
+
+    @include mobile {
+        width: 150px;
+    }
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    cursor: pointer;
+}

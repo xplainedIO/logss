@@ -1,0 +1,42 @@
+# Build output
+target/
+frontend/dist/
+
+# Dependencies (the Maven build downloads Node into target/)
+node_modules/
+frontend/node/
+
+# Local trace store: holds captured SQL values. Never commit.
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Jars (e.g. a downloaded opentelemetry-javaagent.jar); the Maven wrapper jar is the exception
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+*.log
+logs/
+
+# Local environment and secrets
+.env
+.env.*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Sass source maps (compile with --no-source-map)
+*.css.map
+
+# Local scripts and trace dumps from real apps
+run_*
+*.trace.txt

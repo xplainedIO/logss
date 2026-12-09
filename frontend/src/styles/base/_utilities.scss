@@ -1,0 +1,23 @@
+@use "../abstracts" as *;
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    font-size: $font_size_small;
+}
+
+.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.error_text {
+    color: var(--error);
+}
+
+.warn_text {
+    color: var(--warn);
+}

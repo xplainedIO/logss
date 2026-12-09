@@ -1,0 +1,12 @@
+@use "../abstracts" as *;
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font: #{$font_size}/ 1.45 $font_sans;
+}
+
+code,
+pre {
+    @include mono;
+}

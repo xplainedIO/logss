@@ -1,0 +1,3 @@
+// `@use '../abstracts' as *;` gives a partial every variable and mixin.
+@forward 'variables';
+@forward 'mixins';

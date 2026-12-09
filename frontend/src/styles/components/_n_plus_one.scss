@@ -1,0 +1,49 @@
+// The N+1 queries of a request, above its call tree (n_plus_one_list.js).
+@use "../abstracts" as *;
+
+.n_plus_one_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: $gutter;
+}
+
+.n_plus_one {
+    @include card;
+    padding: 10px 12px;
+    border-left: 3px solid var(--warn);
+
+    .sql {
+        margin: 8px 0;
+    }
+}
+
+.n_plus_one_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    .num {
+        margin-left: auto;
+    }
+}
+
+.n_plus_one_title {
+    font-weight: 600;
+    color: var(--warn);
+}
+
+.n_plus_one_where {
+    margin: 6px 0 0;
+    color: var(--muted);
+
+    code {
+        word-break: break-word;
+    }
+}
+
+.n_plus_one_fix {
+    margin: 0;
+    line-height: 1.5;
+}

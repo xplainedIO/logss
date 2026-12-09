@@ -1,0 +1,41 @@
+@use "variables" as *;
+
+@mixin mobile {
+    @media (max-width: $mobile_max) {
+        @content;
+    }
+}
+
+@mixin dark {
+    @media (prefers-color-scheme: dark) {
+        @content;
+    }
+}
+
+// One line, cut off with an ellipsis.
+@mixin truncate {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@mixin mono($size: $font_size_small) {
+    font-family: $font_mono;
+    font-size: $size;
+}
+
+// A <button> that looks like plain content.
+@mixin bare_button {
+    border: 0;
+    background: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+@mixin card {
+    border: 1px solid var(--border);
+    border-radius: $radius_large;
+    background: var(--surface);
+}
